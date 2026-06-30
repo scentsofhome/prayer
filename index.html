@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orthodox Prayer Book</title>
+  <meta name="description" content="A liquid-glass Orthodox prayer book PWA with daily rules, search, favorites, weekly rotation, and offline access." />
+  <meta name="theme-color" content="#1b1a18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Prayer book navigation">
+      <div class="brand-row">
+        <div>
+          <div class="brand-mark">☦</div>
+          <h1>Prayer Book</h1>
+          <p>Orthodox Daily Rule</p>
+        </div>
+        <button class="round-button" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+        <button class="round-button close-menu" id="close-menu-btn" type="button" aria-label="Close menu">×</button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Daily Office</div>
+        <div class="nav-list" id="day-nav"></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Library</div>
+        <div class="nav-list">
+          <button class="nav-item" type="button" data-view="library">Prayer Library</button>
+          <button class="nav-item" type="button" data-view="search">Search</button>
+          <button class="nav-item" type="button" data-view="favorites">Favorites</button>
+          <button class="nav-item" type="button" data-view="occasions">Occasions</button>
+          <button class="nav-item" type="button" data-view="communion">Holy Communion</button>
+          <button class="nav-item" type="button" data-view="settings">Settings</button>
+        </div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close menu"></button>
+    <main class="main-content">
+      <div class="content-scroll" id="content-scroll">
+        <header class="toolbar" aria-label="Daily rule controls">
+          <button class="round-button menu-button" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>
+          <div class="seg-control" id="office-control">
+            <button class="seg-btn active" type="button" data-office="Morning">Morning</button>
+            <button class="seg-btn" type="button" data-office="Evening">Evening</button>
+          </div>
+          <select class="glass-select" id="rule-length-select" aria-label="Rule length">
+            <option value="short">Short</option>
+            <option value="standard">Standard</option>
+            <option value="extended">Extended</option>
+          </select>
+          <button class="tool-btn" id="today-btn" type="button">Today</button>
+          <label class="search-shell" aria-label="Search prayers">
+            <span>⌕</span>
+            <input id="search-input" type="search" placeholder="Search prayers" autocomplete="off" inputmode="search" />
+          </label>
+          <button class="tool-btn icon" id="font-down-btn" type="button" aria-label="Decrease text size">A−</button>
+          <button class="tool-btn icon" id="font-up-btn" type="button" aria-label="Increase text size">A+</button>
+          <button class="tool-btn icon" id="focus-btn" type="button" aria-label="Toggle focus mode">⛶</button>
+        </header>
+        <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+        <section id="content-area" class="content-area">
+          <div class="loader-card">Loading prayer book…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="focus-exit" id="focus-exit-btn" type="button">Exit Focus</button>
+  <button class="scroll-top" id="scroll-top-btn" type="button">Top</button>
+  <script src="src/app.js" defer></script>
+</body>
+</html>
